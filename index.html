@@ -10,19 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#101215;
-    --panel:#181B20;
-    --panel2:#1F232A;
-    --line:#2A2F37;
-    --paper:#F2F1EA;
-    --paper-dim:#B9BAB5;
-    --lime:#C6FF3D;
-    --lime-dim:#8FBF2A;
-    --slate:#5B6B79;
-    --amber:#F5A623;
-    --green:#3ED07A;
-    --red:#FF5C5C;
-    --radius:14px;
+    --ink:#101215; --panel:#181B20; --panel2:#1F232A; --line:#2A2F37;
+    --paper:#F2F1EA; --paper-dim:#B9BAB5;
+    --lime:#C6FF3D; --lime-dim:#8FBF2A; --slate:#5B6B79;
+    --amber:#F5A623; --green:#3ED07A; --red:#FF5C5C; --radius:14px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;height:100%;background:var(--ink);color:var(--paper);font-family:'Inter',sans-serif;overflow:hidden;}
@@ -30,11 +21,9 @@
   .mono{font-family:'JetBrains Mono',monospace;}
   .display{font-family:'Bebas Neue',sans-serif; letter-spacing:0.03em;}
   [dir="rtl"] .display{font-family:'Inter',sans-serif; font-weight:800; letter-spacing:0;}
-
   #app{height:100%; display:flex; flex-direction:column;}
 
-  /* ---------- LOGIN ---------- */
-  #login-screen{position:fixed; inset:0; background:var(--ink); display:flex; align-items:center; justify-content:center; z-index:100; padding:24px;}
+  #auth-screen{position:fixed; inset:0; background:var(--ink); display:flex; align-items:center; justify-content:center; z-index:100; padding:24px;}
   .login-card{width:100%; max-width:360px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:32px 24px; position:relative; overflow:hidden;}
   .login-card::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, transparent, var(--lime), transparent); animation:scan 2.4s linear infinite;}
   @keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
@@ -54,8 +43,8 @@
   .login-submit{margin-top:22px;}
   .login-err{color:var(--red); font-size:12.5px; margin-top:10px; min-height:14px;}
   .lang-toggle-login{position:absolute; top:16px; inset-inline-end:16px; z-index:101;}
+  .switch-link{text-align:center; margin-top:14px; font-size:12.5px; color:var(--lime); cursor:pointer; text-decoration:underline;}
 
-  /* ---------- SHELL ---------- */
   .topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--panel); flex-shrink:0;}
   .topbar .brand h1{font-size:22px;}
   .topbar .brand-mark{width:8px;height:8px;}
@@ -63,8 +52,6 @@
   .icon-btn{background:var(--panel2); border:1px solid var(--line); color:var(--paper); width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:13px;}
 
   main{flex:1; overflow-y:auto; padding:16px 16px 90px; -webkit-overflow-scrolling:touch;}
-  [dir="ltr"] main{padding-bottom:90px;}
-
   .bottom-nav{position:fixed; bottom:0; left:0; right:0; display:flex; background:var(--panel); border-top:1px solid var(--line); z-index:40; padding-bottom:env(safe-area-inset-bottom);}
   .nav-item{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 2px 8px; background:none; border:none; color:var(--paper-dim); font-family:inherit; font-size:10.5px; cursor:pointer;}
   .nav-item.active{color:var(--lime);}
@@ -72,11 +59,8 @@
 
   h2.section-title{display:flex; align-items:center; justify-content:space-between; font-size:13px; text-transform:uppercase; letter-spacing:0.12em; color:var(--paper-dim); margin:22px 0 10px;}
   h2.section-title:first-child{margin-top:0;}
-
   .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px;}
   .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-
   .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px;}
   .stat .num{font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1;}
   [dir="rtl"] .stat .num{font-family:'JetBrains Mono',monospace; font-weight:700;}
@@ -97,68 +81,48 @@
   .badge.due{background:rgba(245,166,35,0.15); color:var(--amber);}
   .badge.in{background:rgba(198,255,61,0.15); color:var(--lime);}
   .badge.out{background:rgba(91,107,121,0.25); color:var(--paper-dim);}
+  .badge.sess{background:rgba(91,107,121,0.2); color:var(--paper-dim);}
+  .badge.sess0{background:rgba(255,92,92,0.15); color:var(--red);}
 
   .fab{position:fixed; bottom:78px; inset-inline-end:16px; width:52px; height:52px; border-radius:50%; background:var(--lime); color:var(--ink); border:none; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(198,255,61,0.35); z-index:41;}
-
   .empty{text-align:center; padding:36px 12px; color:var(--paper-dim);}
   .empty .glyph{font-size:30px; margin-bottom:8px; opacity:0.6;}
-
   input, select{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--paper); padding:11px 13px; border-radius:8px; font-size:14.5px; font-family:inherit;}
   input:focus, select:focus{outline:none; border-color:var(--lime);}
   label.field-label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--paper-dim); margin:14px 0 6px;}
   label.field-label:first-child{margin-top:0;}
-
   .modal-overlay{position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:60; display:flex; align-items:flex-end; justify-content:center;}
   .modal-sheet{width:100%; max-width:480px; max-height:88vh; overflow-y:auto; background:var(--panel); border-radius:20px 20px 0 0; padding:20px 20px calc(20px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
   .modal-handle{width:36px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 14px;}
   .modal-title{font-size:19px; font-weight:700; margin-bottom:4px;}
   .modal-actions{display:flex; gap:10px; margin-top:22px;}
-
   .qr-wrap{background:#fff; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
-  .qr-wrap::after{content:""; position:absolute; left:0; right:0; height:2px; background:var(--ink); opacity:0.5; animation:scanline 1.8s ease-in-out infinite;}
-  @keyframes scanline{0%,100%{top:8%}50%{top:92%}}
-
   .scanner-box{position:relative; width:100%; aspect-ratio:1/1; max-width:340px; margin:0 auto; border-radius:16px; overflow:hidden; background:#000; border:1px solid var(--line);}
   .scanner-box video{width:100%; height:100%; object-fit:cover;}
   .scanner-frame{position:absolute; inset:12%; border:2px solid var(--lime); border-radius:12px; box-shadow:0 0 0 999px rgba(0,0,0,0.35);}
   .scanner-frame::before{content:""; position:absolute; left:0; right:0; height:2px; background:var(--lime); box-shadow:0 0 8px var(--lime); animation:scanline2 1.6s ease-in-out infinite;}
   @keyframes scanline2{0%,100%{top:2%}50%{top:96%}}
   .scan-result{text-align:center; margin-top:16px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line);}
-
-  .tabs-inline{display:flex; gap:6px; background:var(--panel2); border-radius:10px; padding:4px; margin-bottom:14px;}
-  .tabs-inline button{flex:1; border:none; background:transparent; color:var(--paper-dim); padding:8px 4px; border-radius:8px; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;}
-  .tabs-inline button.active{background:var(--ink); color:var(--lime);}
-
   .sched-item{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--line); font-size:13px;}
   .sched-item:last-child{border-bottom:none;}
   .day-pill{font-family:'JetBrains Mono',monospace; font-size:11px; background:var(--panel2); padding:3px 8px; border-radius:6px; color:var(--lime);}
-
-  .toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--panel2); border:1px solid var(--line); color:var(--paper); padding:10px 18px; border-radius:30px; font-size:13px; z-index:200; box-shadow:0 8px 20px rgba(0,0,0,0.4);}
-
+  .toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--panel2); border:1px solid var(--line); color:var(--paper); padding:10px 18px; border-radius:30px; font-size:13px; z-index:200; box-shadow:0 8px 20px rgba(0,0,0,0.4); max-width:88%; text-align:center;}
   .del-x{color:var(--red); font-size:12px; cursor:pointer; padding:6px; flex-shrink:0;}
   a.qr-download{display:block; text-align:center; margin-top:12px; font-size:13px; color:var(--lime); text-decoration:none; font-weight:600;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   ::-webkit-scrollbar{width:0; height:0;}
 </style>
 </head>
 <body>
-<div id="login-screen">
+
+<div id="auth-screen">
   <button class="icon-btn lang-toggle-login" onclick="toggleLang()">EN/AR</button>
-  <div class="login-card">
-    <div class="brand"><span class="brand-mark"></span><h1 class="display" data-t="brandName">Esprit Gym</h1></div>
-    <small data-t="brandTag">GYM MANAGEMENT</small>
-    <label class="field-label" data-t="gymName">Gym name</label>
-    <input id="login-gym" placeholder="Esprit Gym">
-    <label class="field-label" data-t="password">Password</label>
-    <input id="login-pass" type="password" placeholder="••••••••">
-    <div class="login-err" id="login-error"></div>
-    <button class="btn btn-primary btn-block login-submit" onclick="doLogin()" data-t="login">Log in</button>
-    <div style="text-align:center; margin-top:14px; font-size:12px; color:var(--paper-dim);" data-t="loginHint">First time? Just pick a name &amp; password — your gym account is created automatically.</div>
-  </div>
+  <div class="login-card" id="auth-card"></div>
 </div>
 
 <div id="app" style="display:none;">
   <div class="topbar">
-    <div class="brand"><span class="brand-mark"></span><h1 class="display" data-t="brandName">Esprit Gym</h1></div>
+    <div class="brand"><span class="brand-mark"></span><h1 class="display" id="app-gym-name">Esprit Gym</h1></div>
     <div class="top-actions">
       <button class="icon-btn" onclick="toggleLang()">🌐</button>
       <button class="icon-btn" onclick="logout()">⏻</button>
@@ -179,15 +143,17 @@
 /* ================= I18N ================= */
 const I18N = {
   en:{
-    brandName:"Esprit Gym", brandTag:"GYM MANAGEMENT", gymName:"Gym name", password:"Password", login:"Log in",
-    loginHint:"First time? Just pick a name & password — your gym account is created automatically.",
+    brandName:"Esprit Gym", brandTag:"GYM MANAGEMENT", gymName:"Gym name", ownerName:"Your name", password:"Password",
+    login:"Log in", createAccount:"Create my account", setupTitle:"Set up your gym",
+    setupHint:"This creates your one owner account. It's remembered on this device — you won't need to log in again here.",
+    alreadyHave:"Already set up on another device? Log in instead", backToSetup:"New here? Create your account",
     tabDashboard:"Dashboard", tabMembers:"Members", tabScan:"Scan", tabPayments:"Payments", tabStaff:"Staff",
     activeMembers:"Active members", checkedInNow:"Checked in now", monthRevenue:"This month", latePayments:"Late payments",
     recentActivity:"Recent activity", noActivity:"No check-ins yet", addMember:"Add member", fullName:"Full name",
     phone:"Phone", plan:"Plan", monthly:"Monthly", quarterly:"Quarterly", yearly:"Yearly", joinDate:"Join date",
     save:"Save", cancel:"Cancel", searchMembers:"Search members…", noMembers:"No members yet — tap + to add one",
     memberQr:"Member QR code", downloadQr:"Download QR code", printQr:"Print QR code", delete:"Delete",
-    confirmDelete:"Delete this record?", yes:"Yes, delete", scanTitle:"Scan member QR",
+    confirmDelete:"Delete this record?", scanTitle:"Scan member QR",
     scanHint:"Point the camera at the member's QR code to check them in or out.", startScan:"Start camera",
     stopScan:"Stop camera", checkedIn:"Checked in", checkedOut:"Checked out", unknownCode:"QR code not recognized",
     addPayment:"Add payment", selectMember:"Select member", amount:"Amount", dueDate:"Due date", status:"Status",
@@ -196,20 +162,22 @@ const I18N = {
     schedule:"Class schedule", addClass:"Add class", className:"Class name", day:"Day", time:"Time",
     noStaff:"No staff added yet", noSchedule:"No classes scheduled", removeClass:"Remove",
     days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], saved:"Saved", memberDeleted:"Member removed",
-    invalidLogin:"Enter a gym name and password", wrongPass:"Wrong password for this gym name", loggedOutMsg:"Logged out",
-    cameraError:"Couldn't access camera — check browser permissions.", markPaid:"Mark paid", filterAll:"All",
-    filterActive:"Active", filterInside:"Inside now", id:"ID"
+    invalidLogin:"Fill in all fields", wrongPass:"Wrong password", loggedOutMsg:"Logged out",
+    cameraError:"Couldn't access camera — check browser permissions.", filterAll:"All", noSessionsLeft:"No sessions left — check in anyway?",
+    totalSessions:"Total sessions", sessionsLeft:"sessions left", sessionsUsedUp:"0 left", accountExistsErr:"An owner account already exists on this database — use Log in instead."
   },
   ar:{
-    brandName:"إسبري جيم", brandTag:"إدارة النادي الرياضي", gymName:"اسم النادي", password:"كلمة المرور", login:"تسجيل الدخول",
-    loginHint:"أول مرة؟ فقط اختر اسم وكلمة مرور — يتم إنشاء حساب النادي تلقائيًا.",
+    brandName:"إسبري جيم", brandTag:"إدارة النادي الرياضي", gymName:"اسم النادي", ownerName:"اسمك", password:"كلمة المرور",
+    login:"تسجيل الدخول", createAccount:"إنشاء حسابي", setupTitle:"جهّز نادي رياضيك",
+    setupHint:"هذا ينشئ حساب المالك الوحيد. يتم تذكره على هذا الجهاز — ما راح تحتاج تسجل دخول مرة ثانية من هنا.",
+    alreadyHave:"جهّزت الحساب من جهاز ثاني؟ سجّل دخول بدل الإنشاء", backToSetup:"أول مرة هنا؟ أنشئ حسابك",
     tabDashboard:"الرئيسية", tabMembers:"الأعضاء", tabScan:"مسح", tabPayments:"المدفوعات", tabStaff:"الموظفين",
     activeMembers:"الأعضاء النشطون", checkedInNow:"متواجدون الآن", monthRevenue:"إيراد الشهر", latePayments:"مدفوعات متأخرة",
     recentActivity:"آخر النشاطات", noActivity:"لا يوجد تسجيلات دخول بعد", addMember:"إضافة عضو", fullName:"الاسم الكامل",
     phone:"رقم الهاتف", plan:"الاشتراك", monthly:"شهري", quarterly:"ربع سنوي", yearly:"سنوي", joinDate:"تاريخ الانضمام",
     save:"حفظ", cancel:"إلغاء", searchMembers:"ابحث عن عضو…", noMembers:"لا يوجد أعضاء بعد — اضغط + للإضافة",
     memberQr:"رمز QR الخاص بالعضو", downloadQr:"تحميل رمز QR", printQr:"طباعة رمز QR", delete:"حذف",
-    confirmDelete:"هل تريد حذف هذا السجل؟", yes:"نعم، احذف", scanTitle:"مسح رمز العضو",
+    confirmDelete:"هل تريد حذف هذا السجل؟", scanTitle:"مسح رمز العضو",
     scanHint:"وجّه الكاميرا نحو رمز QR الخاص بالعضو لتسجيل دخوله أو خروجه.", startScan:"تشغيل الكاميرا",
     stopScan:"إيقاف الكاميرا", checkedIn:"تم تسجيل الدخول", checkedOut:"تم تسجيل الخروج", unknownCode:"الرمز غير معروف",
     addPayment:"إضافة دفعة", selectMember:"اختر العضو", amount:"المبلغ", dueDate:"تاريخ الاستحقاق", status:"الحالة",
@@ -218,9 +186,9 @@ const I18N = {
     schedule:"جدول الحصص", addClass:"إضافة حصة", className:"اسم الحصة", day:"اليوم", time:"الوقت",
     noStaff:"لا يوجد موظفين بعد", noSchedule:"لا توجد حصص مجدولة", removeClass:"إزالة",
     days:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], saved:"تم الحفظ", memberDeleted:"تم حذف العضو",
-    invalidLogin:"أدخل اسم النادي وكلمة المرور", wrongPass:"كلمة مرور خاطئة لهذا النادي", loggedOutMsg:"تم تسجيل الخروج",
-    cameraError:"تعذر الوصول للكاميرا — تحقق من أذونات المتصفح.", markPaid:"وضع علامة مدفوع", filterAll:"الكل",
-    filterActive:"نشط", filterInside:"متواجد الآن", id:"المعرف"
+    invalidLogin:"عبّي كل الخانات", wrongPass:"كلمة المرور غير صحيحة", loggedOutMsg:"تم تسجيل الخروج",
+    cameraError:"تعذر الوصول للكاميرا — تحقق من أذونات المتصفح.", filterAll:"الكل", noSessionsLeft:"لا يوجد حصص متبقية — تسجّل دخول برضو؟",
+    totalSessions:"عدد الحصص الكلي", sessionsLeft:"حصة متبقية", sessionsUsedUp:"انتهت الحصص", accountExistsErr:"يوجد حساب مالك بهذه القاعدة مسبقًا — استخدم تسجيل الدخول."
   }
 };
 let lang = "en";
@@ -228,16 +196,15 @@ function t(k){ return I18N[lang][k] || k; }
 function applyStaticText(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-t]").forEach(el=>{
-    const key = el.getAttribute("data-t");
-    el.textContent = t(key);
-  });
-  const gymInput = document.getElementById("login-gym");
-  if(gymInput) gymInput.placeholder = lang==="ar" ? "إسبري جيم" : "Esprit Gym";
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.textContent = t(el.getAttribute("data-t")); });
 }
-function toggleLang(){ lang = lang === "en" ? "ar" : "en"; applyStaticText(); if(currentGym) render(); }
+function toggleLang(){
+  lang = lang === "en" ? "ar" : "en";
+  applyStaticText();
+  if(ownerData) render(); else renderAuthScreen(authMode);
+}
 
-/* ================= FIREBASE (REST, no SDK needed) ================= */
+/* ================= FIREBASE (REST) ================= */
 const FB_URL = "https://gym-76ebd-default-rtdb.firebaseio.com";
 async function fbGet(path){
   try{ const r = await fetch(`${FB_URL}/${path}.json`); if(!r.ok) return null; return await r.json(); }
@@ -249,43 +216,105 @@ async function fbSet(path, data){
 }
 
 /* ================= STATE ================= */
-let currentGym = null;      // sanitized gym key
-let gymData = null;         // { pass, members:{}, payments:{}, staff:{}, checkins:{} }
+const OWNER_PATH = "owner";
+let ownerData = null;      // { gymName, ownerName, pass, members:{}, payments:{}, staff:{}, checkins:{} }
 let activeTab = "dashboard";
 let stream = null, scanLoopId = null;
+let authMode = "loading";  // loading | setup | login
 
-function keyify(str){ return str.trim().toLowerCase().replace(/[^a-z0-9أ-ي]+/gi,"_").slice(0,60); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function showToast(msg){
   const el = document.createElement("div"); el.className="toast"; el.textContent = msg;
-  document.body.appendChild(el); setTimeout(()=>el.remove(), 1800);
+  document.body.appendChild(el); setTimeout(()=>el.remove(), 2200);
 }
-async function persist(){ if(currentGym) await fbSet(`gyms/${currentGym}`, gymData); }
+function normalizeOwner(data){
+  data.members = data.members || {};
+  data.payments = data.payments || {};
+  data.staff = data.staff || {};
+  data.checkins = data.checkins || {};
+  return data;
+}
+async function persist(){ if(ownerData) await fbSet(OWNER_PATH, ownerData); }
+function safeLocalGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeLocalSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function safeLocalRemove(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-/* ================= AUTH ================= */
-async function doLogin(){
-  const gymNameRaw = document.getElementById("login-gym").value;
-  const pass = document.getElementById("login-pass").value;
-  const errEl = document.getElementById("login-error");
-  errEl.textContent = "";
-  if(!gymNameRaw.trim() || !pass.trim()){ errEl.textContent = t("invalidLogin"); return; }
-  const key = keyify(gymNameRaw);
-  let data = await fbGet(`gyms/${key}`);
-  if(data){
-    if(data.pass !== pass){ errEl.textContent = t("wrongPass"); return; }
+/* ================= BOOT / AUTH ================= */
+async function boot(){
+  const cachedPass = safeLocalGet("espritgym_pass");
+  const remote = await fbGet(OWNER_PATH);
+  if(remote){
+    normalizeOwner(remote);
+    if(cachedPass && cachedPass === remote.pass){
+      enterApp(remote); return;
+    }
+    authMode = "login";
   } else {
-    data = { name:gymNameRaw.trim(), pass:pass, members:{}, payments:{}, staff:{}, checkins:{} };
-    await fbSet(`gyms/${key}`, data);
+    authMode = "setup";
   }
-  currentGym = key; gymData = data;
-  document.getElementById("login-screen").style.display = "none";
+  renderAuthScreen(authMode);
+}
+function enterApp(data){
+  ownerData = data;
+  document.getElementById("auth-screen").style.display = "none";
   document.getElementById("app").style.display = "flex";
+  document.getElementById("app-gym-name").textContent = data.gymName || t("brandName");
   switchTab("dashboard");
 }
+function renderAuthScreen(mode){
+  authMode = mode;
+  const card = document.getElementById("auth-card");
+  if(mode === "setup"){
+    card.innerHTML = `
+      <div class="brand"><span class="brand-mark"></span><h1 class="display">${t('brandName')}</h1></div>
+      <small>${t('setupTitle')}</small>
+      <label class="field-label">${t('gymName')}</label><input id="su-gym" placeholder="Esprit Gym">
+      <label class="field-label">${t('ownerName')}</label><input id="su-owner">
+      <label class="field-label">${t('password')}</label><input id="su-pass" type="password">
+      <div class="login-err" id="auth-error"></div>
+      <button class="btn btn-primary btn-block login-submit" onclick="doSetup()">${t('createAccount')}</button>
+      <div style="text-align:center; margin-top:12px; font-size:12px; color:var(--paper-dim);">${t('setupHint')}</div>
+      <div class="switch-link" onclick="renderAuthScreen('login')">${t('alreadyHave')}</div>
+    `;
+  } else if(mode === "login"){
+    card.innerHTML = `
+      <div class="brand"><span class="brand-mark"></span><h1 class="display">${t('brandName')}</h1></div>
+      <small>${t('brandTag')}</small>
+      <label class="field-label">${t('password')}</label><input id="li-pass" type="password">
+      <div class="login-err" id="auth-error"></div>
+      <button class="btn btn-primary btn-block login-submit" onclick="doLogin()">${t('login')}</button>
+    `;
+  }
+}
+async function doSetup(){
+  const errEl = document.getElementById("auth-error");
+  const gymName = document.getElementById("su-gym").value.trim();
+  const ownerName = document.getElementById("su-owner").value.trim();
+  const pass = document.getElementById("su-pass").value;
+  if(!gymName || !ownerName || !pass){ errEl.textContent = t("invalidLogin"); return; }
+  const existing = await fbGet(OWNER_PATH);
+  if(existing){ errEl.textContent = t("accountExistsErr"); return; }
+  const data = normalizeOwner({ gymName, ownerName, pass });
+  await fbSet(OWNER_PATH, data);
+  safeLocalSet("espritgym_pass", pass);
+  enterApp(data);
+}
+async function doLogin(){
+  const errEl = document.getElementById("auth-error");
+  const pass = document.getElementById("li-pass").value;
+  if(!pass){ errEl.textContent = t("invalidLogin"); return; }
+  const remote = await fbGet(OWNER_PATH);
+  if(!remote || remote.pass !== pass){ errEl.textContent = t("wrongPass"); return; }
+  normalizeOwner(remote);
+  safeLocalSet("espritgym_pass", pass);
+  enterApp(remote);
+}
 function logout(){
-  currentGym = null; gymData = null;
+  safeLocalRemove("espritgym_pass");
+  ownerData = null;
   document.getElementById("app").style.display = "none";
-  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("auth-screen").style.display = "flex";
+  renderAuthScreen("login");
   showToast(t("loggedOutMsg"));
 }
 
@@ -311,11 +340,10 @@ function render(){
 
 /* ================= DASHBOARD ================= */
 function renderDashboard(){
-  const members = Object.entries(gymData.members||{});
-  const payments = Object.entries(gymData.payments||{});
-  const checkins = Object.entries(gymData.checkins||{}).sort((a,b)=>b[1].ts-a[1].ts);
-  const insideIds = new Set();
-  Object.entries(gymData.members||{}).forEach(([id,m])=>{ if(m.inside) insideIds.add(id); });
+  const members = Object.entries(ownerData.members||{});
+  const payments = Object.entries(ownerData.payments||{});
+  const checkins = Object.entries(ownerData.checkins||{}).sort((a,b)=>b[1].ts-a[1].ts);
+  const insideCount = members.filter(([,m])=>m.inside).length;
   const monthKey = new Date().toISOString().slice(0,7);
   const monthRevenue = payments.filter(([,p])=>p.status==="paid" && (p.paidDate||"").slice(0,7)===monthKey)
     .reduce((s,[,p])=>s+Number(p.amount||0),0);
@@ -323,17 +351,16 @@ function renderDashboard(){
 
   let html = `<div class="grid-2">
     <div class="stat accent"><div class="num mono">${members.length}</div><div class="lbl">${t("activeMembers")}</div></div>
-    <div class="stat"><div class="num mono">${insideIds.size}</div><div class="lbl">${t("checkedInNow")}</div></div>
+    <div class="stat"><div class="num mono">${insideCount}</div><div class="lbl">${t("checkedInNow")}</div></div>
     <div class="stat"><div class="num mono">${monthRevenue}</div><div class="lbl">${t("monthRevenue")}</div></div>
     <div class="stat ${late>0?'danger':''}"><div class="num mono">${late}</div><div class="lbl">${t("latePayments")}</div></div>
   </div>`;
-
   html += `<h2 class="section-title">${t("recentActivity")}</h2>`;
   if(checkins.length===0){
     html += emptyState("◍", t("noActivity"));
   } else {
     html += `<div class="card">` + checkins.slice(0,8).map(([id,c])=>{
-      const m = gymData.members[c.memberId];
+      const m = ownerData.members[c.memberId];
       const name = m ? m.name : "?";
       return `<div class="list-row">
         <div class="avatar">${initials(name)}</div>
@@ -350,8 +377,9 @@ function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":
 function emptyState(glyph, text){ return `<div class="empty"><div class="glyph">${glyph}</div><div>${text}</div></div>`; }
 
 /* ================= MEMBERS ================= */
+const DEFAULT_SESSIONS = { monthly:12, quarterly:36, yearly:144 };
 function renderMembers(){
-  const members = Object.entries(gymData.members||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const members = Object.entries(ownerData.members||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   let html = `<input id="member-search" placeholder="${t('searchMembers')}" oninput="filterMembers()" style="margin-bottom:14px;">`;
   html += `<div class="card" id="members-list">`;
   html += members.length===0 ? emptyState("◍", t("noMembers")) : members.map(([id,m])=>memberRow(id,m)).join("");
@@ -359,45 +387,54 @@ function renderMembers(){
   document.getElementById("main-content").innerHTML = html;
 }
 function memberRow(id,m){
+  const left = m.remainingSessions;
+  const sessBadge = (left!==undefined && left!==null) ? `<span class="badge ${left<=0?'sess0':'sess'} mono">${left<=0? t('sessionsUsedUp') : left+' '+t('sessionsLeft')}</span>` : "";
   return `<div class="list-row" data-name="${escapeHtml(m.name).toLowerCase()}" onclick="openMemberDetail('${id}')">
     <div class="avatar">${initials(m.name)}</div>
     <div class="row-body"><div class="row-title">${escapeHtml(m.name)}</div>
     <div class="row-sub">${escapeHtml(m.phone||"")} · ${t(m.plan||'monthly')}</div></div>
-    ${m.inside ? `<span class="badge in">${t('checkedIn')}</span>` : ""}
+    ${m.inside ? `<span class="badge in">${t('checkedIn')}</span>` : sessBadge}
   </div>`;
 }
 function filterMembers(){
   const q = document.getElementById("member-search").value.toLowerCase();
-  document.querySelectorAll("#members-list .list-row").forEach(r=>{
-    r.style.display = r.dataset.name.includes(q) ? "flex" : "none";
-  });
+  document.querySelectorAll("#members-list .list-row").forEach(r=>{ r.style.display = r.dataset.name.includes(q) ? "flex" : "none"; });
 }
 function openMemberModal(){
   const body = `
     <label class="field-label">${t('fullName')}</label><input id="f-name">
     <label class="field-label">${t('phone')}</label><input id="f-phone" type="tel">
-    <label class="field-label">${t('plan')}</label>
-    <select id="f-plan"><option value="monthly">${t('monthly')}</option><option value="quarterly">${t('quarterly')}</option><option value="yearly">${t('yearly')}</option></select>
+    <div class="field-row">
+      <div><label class="field-label">${t('plan')}</label>
+      <select id="f-plan" onchange="document.getElementById('f-sessions').value = ({monthly:12,quarterly:36,yearly:144})[this.value]">
+        <option value="monthly">${t('monthly')}</option><option value="quarterly">${t('quarterly')}</option><option value="yearly">${t('yearly')}</option>
+      </select></div>
+      <div><label class="field-label">${t('totalSessions')}</label><input id="f-sessions" type="number" value="12" min="0"></div>
+    </div>
     <label class="field-label">${t('joinDate')}</label><input id="f-join" type="date" value="${new Date().toISOString().slice(0,10)}">
   `;
   openModal(t("addMember"), body, async ()=>{
     const name = document.getElementById("f-name").value.trim();
     if(!name) return false;
     const id = uid();
-    gymData.members[id] = { name, phone:document.getElementById("f-phone").value.trim(),
-      plan:document.getElementById("f-plan").value, joinDate:document.getElementById("f-join").value, qrId:id, inside:false };
+    const total = Number(document.getElementById("f-sessions").value || 0);
+    ownerData.members[id] = { name, phone:document.getElementById("f-phone").value.trim(),
+      plan:document.getElementById("f-plan").value, joinDate:document.getElementById("f-join").value,
+      qrId:id, inside:false, totalSessions: total, remainingSessions: total };
     await persist(); showToast(t("saved")); renderMembers();
     setTimeout(()=>openMemberDetail(id), 250);
     return true;
   });
 }
 function openMemberDetail(id){
-  const m = gymData.members[id]; if(!m) return;
+  const m = ownerData.members[id]; if(!m) return;
+  const left = m.remainingSessions;
   const body = `
     <div style="text-align:center; margin-bottom:14px;">
       <div class="avatar" style="width:56px;height:56px;font-size:18px;margin:0 auto 10px;">${initials(m.name)}</div>
       <div class="row-title" style="font-size:17px;">${escapeHtml(m.name)}</div>
       <div class="row-sub">${escapeHtml(m.phone||"")} · ${t(m.plan||'monthly')} · ${t('joinDate')}: ${m.joinDate||"-"}</div>
+      <div class="row-sub mono" style="margin-top:4px; color:${left<=0?'var(--red)':'var(--lime)'};">${left!==undefined? (left<=0? t('sessionsUsedUp') : left+' / '+m.totalSessions+' '+t('sessionsLeft')) : ""}</div>
     </div>
     <div class="qr-wrap"><div id="qr-canvas-${id}"></div></div>
     <div style="display:flex; gap:10px; margin-top:12px;">
@@ -409,31 +446,27 @@ function openMemberDetail(id){
   openModal(t("memberQr"), body, null, true);
   setTimeout(()=>{
     const el = document.getElementById(`qr-canvas-${id}`);
-    if(el && window.QRCode){ el.innerHTML=""; new QRCode(el, { text: `ESPRITGYM:${currentGym}:${id}`, width:200, height:200, colorDark:"#101215", colorLight:"#ffffff" }); }
+    if(el && window.QRCode){ el.innerHTML=""; new QRCode(el, { text: `ESPRITGYM:${id}`, width:200, height:200, colorDark:"#101215", colorLight:"#ffffff" }); }
   }, 50);
 }
 function downloadQr(id, name){
-  const canvas = document.querySelector(`#qr-canvas-${id} canvas`);
-  if(!canvas) return;
+  const canvas = document.querySelector(`#qr-canvas-${id} canvas`); if(!canvas) return;
   const link = document.createElement("a");
-  link.download = `${name.replace(/\s+/g,'_')}_QR.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+  link.download = `${name.replace(/\s+/g,'_')}_QR.png`; link.href = canvas.toDataURL("image/png"); link.click();
 }
 function printQr(id){
-  const canvas = document.querySelector(`#qr-canvas-${id} canvas`);
-  if(!canvas) return;
+  const canvas = document.querySelector(`#qr-canvas-${id} canvas`); if(!canvas) return;
   const w = window.open("");
   w.document.write(`<img src="${canvas.toDataURL('image/png')}" style="width:300px;display:block;margin:40px auto;">`);
   w.document.close(); w.focus(); w.print();
 }
 async function deleteMember(id){
   if(!confirm(t("confirmDelete"))) return;
-  delete gymData.members[id];
+  delete ownerData.members[id];
   await persist(); closeModal(); showToast(t("memberDeleted")); renderMembers();
 }
 
-/* ================= SCAN ================= */
+/* ================= SCAN (owner-only, from within the owner's app) ================= */
 function renderScan(){
   document.getElementById("main-content").innerHTML = `
     <h2 class="section-title">${t('scanTitle')}</h2>
@@ -455,11 +488,8 @@ async function toggleScanner(){
   const btn = document.getElementById("scan-toggle-btn");
   try{
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    video.srcObject = stream;
-    box.style.display = "block";
-    btn.textContent = t("stopScan");
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
+    video.srcObject = stream; box.style.display = "block"; btn.textContent = t("stopScan");
+    const canvas = document.createElement("canvas"); const ctx = canvas.getContext("2d");
     function loop(){
       if(!stream) return;
       if(video.readyState === video.HAVE_ENOUGH_DATA){
@@ -472,9 +502,7 @@ async function toggleScanner(){
       scanLoopId = requestAnimationFrame(loop);
     }
     scanLoopId = requestAnimationFrame(loop);
-  } catch(e){
-    showToast(t("cameraError"));
-  }
+  } catch(e){ showToast(t("cameraError")); }
 }
 function stopScanner(){
   if(scanLoopId) cancelAnimationFrame(scanLoopId);
@@ -485,38 +513,41 @@ async function handleScan(data){
   stopScanner();
   const parts = String(data).split(":");
   const resultEl = document.getElementById("scan-result");
-  if(parts.length===3 && parts[0]==="ESPRITGYM" && parts[1]===currentGym && gymData.members[parts[2]]){
-    const id = parts[2]; const m = gymData.members[id];
+  if(parts.length===2 && parts[0]==="ESPRITGYM" && ownerData.members[parts[1]]){
+    const id = parts[1]; const m = ownerData.members[id];
     m.inside = !m.inside;
+    if(m.inside){
+      m.remainingSessions = Math.max(0, (m.remainingSessions||0) - 1);
+    }
     const cid = uid();
-    gymData.checkins[cid] = { memberId:id, type: m.inside?"in":"out", ts: Date.now() };
+    ownerData.checkins[cid] = { memberId:id, type: m.inside?"in":"out", ts: Date.now() };
     await persist();
+    const left = m.remainingSessions;
     resultEl.innerHTML = `<div class="scan-result"><div class="avatar" style="margin:0 auto 8px;">${initials(m.name)}</div>
       <div class="row-title">${escapeHtml(m.name)}</div>
-      <span class="badge ${m.inside?'in':'out'}">${m.inside?t('checkedIn'):t('checkedOut')}</span></div>`;
+      <span class="badge ${m.inside?'in':'out'}">${m.inside?t('checkedIn'):t('checkedOut')}</span>
+      ${m.inside ? `<div class="row-sub mono" style="margin-top:6px;">${left<=0? t('sessionsUsedUp') : left+' '+t('sessionsLeft')}</div>` : ""}
+      </div>`;
   } else {
     resultEl.innerHTML = `<div class="scan-result" style="color:var(--red);">${t('unknownCode')}</div>`;
   }
-  const box = document.getElementById("scanner-box");
-  if(box) box.style.display = "none";
-  const btn = document.getElementById("scan-toggle-btn");
-  if(btn) btn.textContent = t("startScan");
+  const box = document.getElementById("scanner-box"); if(box) box.style.display = "none";
+  const btn = document.getElementById("scan-toggle-btn"); if(btn) btn.textContent = t("startScan");
 }
 
 /* ================= PAYMENTS ================= */
 function renderPayments(){
-  const payments = Object.entries(gymData.payments||{}).sort((a,b)=>new Date(b[1].dueDate)-new Date(a[1].dueDate));
+  const payments = Object.entries(ownerData.payments||{}).sort((a,b)=>new Date(b[1].dueDate)-new Date(a[1].dueDate));
   let html = `<div class="card">`;
   html += payments.length===0 ? emptyState("◈", t("noPayments")) : payments.map(([id,p])=>paymentRow(id,p)).join("");
   html += `</div>`;
   document.getElementById("main-content").innerHTML = html;
 }
 function paymentRow(id,p){
-  const m = gymData.members[p.memberId];
-  const name = m ? m.name : "?";
+  const m = ownerData.members[p.memberId]; const name = m ? m.name : "?";
   return `<div class="list-row">
     <div class="avatar">${initials(name)}</div>
-    <div class="row-body" onclick="event.stopPropagation()">
+    <div class="row-body">
       <div class="row-title">${escapeHtml(name)} <span class="mono" style="color:var(--paper-dim); font-weight:400;">· ${p.amount}</span></div>
       <div class="row-sub">${t('dueDate')}: ${p.dueDate||"-"}${p.status==='paid'&&p.paidDate ? " · "+p.paidDate : ""}</div>
     </div>
@@ -526,19 +557,18 @@ function paymentRow(id,p){
 }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 async function cyclePaymentStatus(id){
-  const p = gymData.payments[id];
+  const p = ownerData.payments[id];
   const order = ["due","paid","late"];
   const next = order[(order.indexOf(p.status)+1)%order.length];
-  p.status = next;
-  if(next==="paid") p.paidDate = new Date().toISOString().slice(0,10);
+  p.status = next; if(next==="paid") p.paidDate = new Date().toISOString().slice(0,10);
   await persist(); renderPayments();
 }
 async function deletePayment(id){
   if(!confirm(t("confirmDelete"))) return;
-  delete gymData.payments[id]; await persist(); renderPayments();
+  delete ownerData.payments[id]; await persist(); renderPayments();
 }
 function openPaymentModal(){
-  const members = Object.entries(gymData.members||{});
+  const members = Object.entries(ownerData.members||{});
   if(members.length===0){ showToast(t("noMembers")); return; }
   const options = members.map(([id,m])=>`<option value="${id}">${escapeHtml(m.name)}</option>`).join("");
   const body = `
@@ -549,11 +579,9 @@ function openPaymentModal(){
     <select id="p-status"><option value="due">${t('statusDue')}</option><option value="paid">${t('statusPaid')}</option><option value="late">${t('statusLate')}</option></select>
   `;
   openModal(t("addPayment"), body, async ()=>{
-    const amount = document.getElementById("p-amount").value;
-    if(!amount) return false;
-    const id = uid();
-    const status = document.getElementById("p-status").value;
-    gymData.payments[id] = { memberId:document.getElementById("p-member").value, amount:Number(amount),
+    const amount = document.getElementById("p-amount").value; if(!amount) return false;
+    const id = uid(); const status = document.getElementById("p-status").value;
+    ownerData.payments[id] = { memberId:document.getElementById("p-member").value, amount:Number(amount),
       dueDate:document.getElementById("p-due").value, status, paidDate: status==="paid"?new Date().toISOString().slice(0,10):null };
     await persist(); showToast(t("saved")); renderPayments();
     return true;
@@ -562,7 +590,7 @@ function openPaymentModal(){
 
 /* ================= STAFF ================= */
 function renderStaff(){
-  const staff = Object.entries(gymData.staff||{});
+  const staff = Object.entries(ownerData.staff||{});
   let html = `<div class="card">`;
   html += staff.length===0 ? emptyState("◉", t("noStaff")) : staff.map(([id,s])=>staffRow(id,s)).join("");
   html += `</div>`;
@@ -594,7 +622,7 @@ function openStaffModal(){
     const name = document.getElementById("s-name").value.trim();
     if(!name) return false;
     const id = uid();
-    gymData.staff[id] = { name, role:document.getElementById("s-role").value, schedule:{} };
+    ownerData.staff[id] = { name, role:document.getElementById("s-role").value, schedule:{} };
     await persist(); showToast(t("saved")); renderStaff();
     return true;
   });
@@ -607,22 +635,21 @@ function openClassModal(staffId){
     <label class="field-label">${t('time')}</label><input id="c-time" type="time">
   `;
   openModal(t("addClass"), body, async ()=>{
-    const className = document.getElementById("c-name").value.trim();
-    if(!className) return false;
+    const className = document.getElementById("c-name").value.trim(); if(!className) return false;
     const cid = uid();
     const dayLabel = t("days")[Number(document.getElementById("c-day").value)];
-    gymData.staff[staffId].schedule[cid] = { className, day:dayLabel, time:document.getElementById("c-time").value };
+    ownerData.staff[staffId].schedule[cid] = { className, day:dayLabel, time:document.getElementById("c-time").value };
     await persist(); renderStaff();
     return true;
   });
 }
 async function removeClass(staffId, classId){
-  delete gymData.staff[staffId].schedule[classId];
+  delete ownerData.staff[staffId].schedule[classId];
   await persist(); renderStaff();
 }
 async function deleteStaff(id){
   if(!confirm(t("confirmDelete"))) return;
-  delete gymData.staff[id]; await persist(); renderStaff();
+  delete ownerData.staff[id]; await persist(); renderStaff();
 }
 
 /* ================= MODAL ================= */
@@ -642,15 +669,15 @@ function openModal(title, bodyHtml, onSave, hideFooter){
   document.body.appendChild(overlay);
   if(!hideFooter){
     document.getElementById("modal-save-btn").onclick = async ()=>{
-      const ok = await onSave();
-      if(ok !== false) closeModal();
+      try{ const ok = await onSave(); if(ok !== false) closeModal(); }
+      catch(err){ console.error(err); showToast("Error — try again"); }
     };
   }
 }
 function closeModal(){ const o = document.getElementById("modal-overlay"); if(o) o.remove(); }
 
 /* init */
-applyStaticText();
+boot();
 </script>
 </body>
 </html>
